@@ -1,0 +1,60 @@
+//The Entire file is responsible by: Vicky
+//NewHobbyForm: allow the users to create a hobby post to fill in and send it to the db
+"use client";
+import {useState} from "react";
+import {TextField, Button} from "@mui/material";
+import styled from "styled-components";
+import createHobby from "@/lib/createHobby";
+
+const StyledForm = styled.form`
+    margin: 0 auto;
+    box-sizing: border-box;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid #c7d3e8;
+    background-color: white;
+`
+
+export default function NewHobbyForm(){
+    //since a post consists of the following 5 parts, we need to use useState() to remember what the user types into each input box,
+    //so the values don't get lost when the component re-renders and we can send them to createHobby later
+    const [author, setAuthor] = useState("");
+    const[hobby, setHobby] = useState("");
+    const [tag, setTag] = useState("");
+    const [title, setTitle] = useState("");
+    const [text, setText] = useState("");
+    //this one is used to tell the user whether their post worked or not
+    const [message, setMessage] = useState("");
+
+    return (
+        <StyledForm onSubmit={async(e) => {
+            //this is necessary to prevent the browser from refreshing the whole page after the form is submitted,
+            //which would clear all the state
+            e.preventDefault();
+            //by calling createHobby, we send the 5 values to the server and wait for it to save them into MongoDB
+            const ok = await createHobby(author,hobby, tag, title, text);
+            //if the post was saved successfully, then we show "Posted!" and clear the input boxes except author,
+            //so the same user doesn't need to type their name again
+            if (ok){
+                setMessage("Posted!");
+                setHobby("");
+                setTag("");
+                setTitle("");
+                setText("");
+            }
+            else{
+                setMessage("Something went wrong, please try again");
+            }
+        }}>
+            <TextField label="Your name" value={author} onChange={(e) => setAuthor(e.target.value)} />
+            <TextField label="Hobby" value={hobby} onChange={(e) => setHobby(e.target.value)} />
+            <TextField label="Tag" value={tag} onChange={(e) => setTag(e.target.value)} />
+            <TextField label="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
+            <TextField label="Share your hobbies here!" value={text} onChange={(e) => setText(e.target.value)} multiline rows={3} />
+            <Button variant="contained" type="submit">Post</Button>
+            <p>{message}</p>
+        </StyledForm>
+    );
+}

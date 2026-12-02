@@ -1,6 +1,11 @@
+//The entire file is responsible: Vicky, XX
+
+import NewHobbyForm from "@/components/NewHobbyForm";
+
 export default function Home() {
-    return(
-        <>
-        </>
-    );
+  return (
+   <main>
+     <NewHobbyForm />
+   </main>
+  );
 }
