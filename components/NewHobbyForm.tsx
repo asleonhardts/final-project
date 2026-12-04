@@ -1,10 +1,11 @@
-//The Entire file is responsible by: Vicky
+//The Entire file is responsible by: Vicky(base form), Gabrielle (automatic refresh)
 //NewHobbyForm: allow the users to create a hobby post to fill in and send it to the db
 "use client";
 import {useState} from "react";
 import {TextField, Button} from "@mui/material";
 import styled from "styled-components";
 import createHobby from "@/lib/createHobby";
+import {useRouter} from "next/navigation";
 
 const StyledForm = styled.form`
     margin: 0 auto;
@@ -18,6 +19,9 @@ const StyledForm = styled.form`
 `
 
 export default function NewHobbyForm(){
+    //added router refresh functions by: Gabrielle
+    const router = useRouter();
+
     //since a post consists of the following 5 parts, we need to use useState() to remember what the user types into each input box,
     //so the values don't get lost when the component re-renders and we can send them to createHobby later
     const [author, setAuthor] = useState("");
@@ -43,6 +47,9 @@ export default function NewHobbyForm(){
                 setTag("");
                 setTitle("");
                 setText("");
+
+                //added by: Gabrielle, it requests updated content after post creation without reloading the page.
+                router.refresh();
             }
             else{
                 setMessage("Something went wrong, please try again");
