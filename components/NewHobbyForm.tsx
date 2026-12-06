@@ -1,4 +1,5 @@
-//The Entire file is responsible by: Vicky(base form), Gabrielle (automatic refresh)
+//The Entire file is basically responsible by: Vicky,
+//and Gabrielle adds the automatic refresh to it
 //NewHobbyForm: allow the users to create a hobby post to fill in and send it to the db
 "use client";
 import {useState} from "react";
@@ -24,7 +25,6 @@ export default function NewHobbyForm(){
 
     //since a post consists of the following 5 parts, we need to use useState() to remember what the user types into each input box,
     //so the values don't get lost when the component re-renders and we can send them to createHobby later
-    const [author, setAuthor] = useState("");
     const[hobby, setHobby] = useState("");
     const [tag, setTag] = useState("");
     const [title, setTitle] = useState("");
@@ -38,7 +38,7 @@ export default function NewHobbyForm(){
             //which would clear all the state
             e.preventDefault();
             //by calling createHobby, we send the 5 values to the server and wait for it to save them into MongoDB
-            const ok = await createHobby(author,hobby, tag, title, text);
+            const ok = await createHobby(hobby, tag, title, text);
             //if the post was saved successfully, then we show "Posted!" and clear the input boxes except author,
             //so the same user doesn't need to type their name again
             if (ok){
@@ -52,10 +52,9 @@ export default function NewHobbyForm(){
                 router.refresh();
             }
             else{
-                setMessage("Something went wrong, please try again");
+                setMessage("Something went wrong, please make sure you are signed in and try again");
             }
         }}>
-            <TextField label="Your name" value={author} onChange={(e) => setAuthor(e.target.value)} />
             <TextField label="Hobby" value={hobby} onChange={(e) => setHobby(e.target.value)} />
             <TextField label="Tag" value={tag} onChange={(e) => setTag(e.target.value)} />
             <TextField label="Title" value={title} onChange={(e) => setTitle(e.target.value)} />

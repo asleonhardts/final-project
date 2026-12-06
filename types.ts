@@ -10,4 +10,6 @@ export type HobbyProps={
     tag: string,
     title: string,
     text: string,
+    //the email of the person who posted, used to check if the current user is the author before deleting
+    authorEmail: string,
 }

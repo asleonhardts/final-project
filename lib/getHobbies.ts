@@ -18,6 +18,7 @@ export default async function getHobbies(): Promise<HobbyProps[]> {
     return hobbies.map((hobby) => ({
         id: hobby._id.toHexString(),
         author:hobby.author,
+        authorEmail: hobby.authorEmail,
         hobby: hobby.hobby,
         tag: hobby.tag,
         title: hobby.title,

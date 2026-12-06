@@ -6,6 +6,7 @@
 import {HobbyProps} from "@/types";
 import style from "styled-components";
 import styled from "styled-components";
+import DeleteButton from "@/components/DeleteButton";
 
 const PostContainer = style.div`
     display: flex;
@@ -41,7 +42,7 @@ const PostTag = styled.span`
 `;
 
 //Receives array of hobby posts as prop and generates a corresponding HTML element for each
-export default function DisplayHobby({hobbies}:{hobbies: HobbyProps[]}) {
+export default function DisplayHobby({hobbies, currentEmail}:{hobbies: HobbyProps[], currentEmail: string | null | undefined}) {
     return (
         <PostContainer>
             {hobbies.map((hobby) => (
@@ -51,6 +52,7 @@ export default function DisplayHobby({hobbies}:{hobbies: HobbyProps[]}) {
                     <PostTag>{hobby.hobby}</PostTag>
                     <PostTag>{hobby.tag}</PostTag>
                     <p>{hobby.text}</p>
+                    {currentEmail && hobby.authorEmail === currentEmail && <DeleteButton id={hobby.id} />}
                 </PostCard>
             ))}
         </PostContainer>
