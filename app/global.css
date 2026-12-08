@@ -1,0 +1,8 @@
+/* The Entire file is responsible by: Vicky */
+/* our one global css file: sets the font and background for the whole site */
+body {
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f3f6fb;
+}

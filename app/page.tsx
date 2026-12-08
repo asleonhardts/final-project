@@ -26,6 +26,13 @@ async function AuthBar() {
     const session = await auth();
     return <AuthButton name={session?.user?.name} />;
 }
+
+//same idea as AuthBar: we check who is logged in and pass their name to NewHobbyForm,
+//so the form only shows up when someone is logged in
+async function FormSection() {
+    const session = await auth();
+    return <NewHobbyForm name={session?.user?.name} />;
+}
 //Vicky ends here
 
 //Displays temporary message as it waits for the posts to get fetched via Suspense
@@ -37,13 +44,16 @@ export default function Home() {
             <Suspense fallback={<p>Checking login...</p>}>
                 <AuthBar />
             </Suspense>
+
+            <Suspense fallback={<p>Checking login...</p>}>
+                <FormSection />
+            </Suspense>
             {/*Vicky ends here*/}
 
             <Suspense fallback={<p>Loading hobbies...</p>}>
                 <HobbyList />
             </Suspense>
 
-            <NewHobbyForm />
         </main>
     );
 }

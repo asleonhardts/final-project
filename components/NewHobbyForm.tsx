@@ -17,9 +17,20 @@ const StyledForm = styled.form`
     padding: 20px;
     border: 1px solid #c7d3e8;
     background-color: white;
-`
+`;
 
-export default function NewHobbyForm(){
+//shown instead of the form when the user is  not logged in
+const SignInMessage = styled.p`
+    margin: 0 auto;
+    box-sizing: border-box;
+    width: 80%;
+    padding: 20px;
+    border: 1px solid #c7d3e8;
+    background-color: white;
+    text-align: center;
+`;
+
+export default function NewHobbyForm({name}: {name: string | null | undefined}){
     //added router refresh functions by: Gabrielle
     const router = useRouter();
 
@@ -31,6 +42,11 @@ export default function NewHobbyForm(){
     const [text, setText] = useState("");
     //this one is used to tell the user whether their post worked or not
     const [message, setMessage] = useState("");
+
+    //if the user is not logged in, we show a message instead of the form, since only logged in users can post
+    if (!name) {
+        return <SignInMessage>Sign in with GitHub to share your hobby!</SignInMessage>;
+    }
 
     return (
         <StyledForm onSubmit={async(e) => {

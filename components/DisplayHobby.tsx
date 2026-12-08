@@ -9,10 +9,13 @@ import styled from "styled-components";
 import DeleteButton from "@/components/DeleteButton";
 
 const PostContainer = style.div`
+    margin: 0 auto;
+    box-sizing: border-box;
+    width: 80%;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 20px;
+    padding: 20px 0;
 `;
 
 const PostCard = styled.div`
