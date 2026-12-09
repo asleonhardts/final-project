@@ -40,7 +40,7 @@ export default function AuthButton({name}: {name: string | null | undefined}) {
     //if the user has already signed in, then he will see the button with the words "Sign out"
     return(
         <StyledBar>
-            Sign in as {name}
+            Signed in as {name}
             <AuthLink href ="/api/auth/signout?callbackUrl=/">Sign out</AuthLink>
         </StyledBar>
     )
