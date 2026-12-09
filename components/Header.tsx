@@ -26,7 +26,7 @@ const TitleBox = styled.div`
 const StyledHeader = styled.header`
     background-color: #1E3552;
     margin-bottom: 2%;
-    padding: 20px 5%;
+    padding: 12px 5%;
     border-bottom: #172D47 solid 2px;
     color: #DCE7F7;
     display: flex;
@@ -37,15 +37,15 @@ const StyledHeader = styled.header`
 const RightSide = styled.div`
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
 `;
 
 const StyledNav = styled.nav`
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 10px;
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
         flex-wrap: wrap;
         justify-content: center;
     }
@@ -55,7 +55,7 @@ const StyledLink = styled(Link)`
     color: #DCE7F7;
     text-decoration: none;
     font-weight: bold;
-    padding: 10px 16px;
+    padding: 8px 12px;
     border-radius: 6px;
 
     &:hover {
@@ -84,7 +84,7 @@ export default function Header() {
                     <StyledLink href="/">
                         Home
                     </StyledLink>
-                    <StyledLink href="/">
+                    <StyledLink href="/browse">
                         Browse
                     </StyledLink>
                 </StyledNav>

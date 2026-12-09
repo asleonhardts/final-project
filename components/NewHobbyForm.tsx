@@ -1,4 +1,4 @@
-//The Entire file is basically responsible by: Vicky,
+//The Entire file is basically responsible by: Vicky
 //and Gabrielle adds the automatic refresh to it
 //NewHobbyForm: allow the users to create a hobby post to fill in and send it to the db
 "use client";
