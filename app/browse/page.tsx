@@ -1,3 +1,7 @@
+// Made by Alejandra Leonhardt
+// The browse page accessible by the navigation bar
+// Used for users to explore new hobbies to try out or write about
+
 import styled from "styled-components";
 import Header from "@/components/Header";
 
@@ -11,6 +15,7 @@ const StyledImages=styled.div`
         margin: 4% 1%;
     }
 
+    /* object-fit: cover was used to better format the images without warping */
     img {
         width: 250px;
         height: 200px;
@@ -40,6 +45,7 @@ export default function Browse() {
             <Header/>
             <StyledH3>Explore New Interests!</StyledH3>
 
+            {/* Displaying the images and subtitles of hobbies */}
             <StyledImages>
                 <div>
                     <img src="/images/gym.jpg" alt="gym"/>

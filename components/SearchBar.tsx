@@ -1,4 +1,9 @@
 // Made by Alejandra Leonhardt
+// Takes user input and filters posts for efficiency and convenience when reading posts
+// Used so users can search from the hobby posts
+
+// Increases accessibility and usability for users!
+
 "use client";
 
 import styled from "styled-components";

@@ -1,6 +1,8 @@
 // Entire file responsible by: Gabrielle
 //Displays hobby posts retrieved from MongoDB.
 
+// Edits made by Alejandra Leonhardt to include Search aspects
+
 "use client";
 
 import {HobbyProps} from "@/types";
@@ -48,9 +50,14 @@ const PostTag = styled.span`
 
 //Receives array of hobby posts as prop and generates a corresponding HTML element for each
 export default function DisplayHobby({hobbies, currentEmail}:{hobbies: HobbyProps[], currentEmail: string | null | undefined}) {
+    // The following implementation was written by Alejandra!
     const [search, setSearch] = useState("");
 
+    // SearchText: converts the search input to lowercase and removes extra whitespace
+    // ** needed so there is consistent search formatting **
     const searchText = search.toLowerCase().trim();
+
+    // Filters hobby posts based on whether the search input matches the title, description, hobby, or tag
     const filteredHobbies = hobbies.filter((hobby) => {
         if (searchText === "") return true;
 
@@ -65,6 +72,7 @@ export default function DisplayHobby({hobbies, currentEmail}:{hobbies: HobbyProp
     return (
         <>
             <SearchBar search={search} onSearch={setSearch} />
+            {/* The rest was made by Gabrielle: */}
             <PostContainer>
                 {filteredHobbies.length > 0 ? (
                     filteredHobbies.map((hobby) => (

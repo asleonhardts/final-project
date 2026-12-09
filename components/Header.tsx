@@ -1,4 +1,9 @@
 // Made by Alejandra Leonhardt
+// Header.tsx
+// Includes title, subtitle, navigation menu, and styling!
+
+// Used throughout the entire website (both home page and browse page)
+
 import Link from "next/link";
 import styled from "styled-components";
 import { Suspense } from "react";
@@ -64,8 +69,8 @@ const StyledLink = styled(Link)`
 `;
 
 // AuthBar was made by Vicky
-//auth() checks on the server who is logged in, then we pass their name to AuthButton
-//it is a separate async function wrapped in Suspense, so the rest of the page doesn't have to wait for the login check
+// auth() checks on the server who is logged in, then we pass their name to AuthButton
+// it is a separate async function wrapped in Suspense, so the rest of the page doesn't have to wait for the login check
 async function AuthBar() {
     const session = await auth();
     return <AuthButton name={session?.user?.name} />;
@@ -80,6 +85,7 @@ export default function Header() {
             </TitleBox>
 
             <RightSide>
+                {/* Navigation Menu */}
                 <StyledNav>
                     <StyledLink href="/">
                         Home
@@ -88,6 +94,7 @@ export default function Header() {
                         Browse
                     </StyledLink>
                 </StyledNav>
+                {/* Message while confirming authorization; Suspense was added by Vicky */}
                 <Suspense fallback={<p>Checking login...</p>}>
                     <AuthBar />
                 </Suspense>
