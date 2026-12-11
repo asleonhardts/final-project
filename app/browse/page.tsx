@@ -4,6 +4,7 @@
 
 import styled from "styled-components";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const StyledImages=styled.div`
     display: flex;
@@ -80,6 +81,7 @@ export default function Browse() {
                     <p>Reading</p>
                 </div>
             </StyledImages>
+            <Footer/>
         </>
     );
 }

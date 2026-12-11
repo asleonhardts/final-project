@@ -7,6 +7,7 @@ import {Suspense} from "react";
 import {auth} from "@/auth";
 import AuthButton from "../components/AuthButton";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 //Waiting for MongoDB to return stored posts, so async
 
@@ -43,7 +44,7 @@ export default function Home() {
             <Suspense fallback={<p>Loading hobbies...</p>}>
                 <HobbyList />
             </Suspense>
-
+            <Footer/>
         </main>
     );
 }

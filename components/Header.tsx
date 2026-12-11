@@ -3,7 +3,6 @@
 // Includes title, subtitle, navigation menu, and styling!
 
 // Used throughout the entire website (both home page and browse page)
-
 import Link from "next/link";
 import styled from "styled-components";
 import { Suspense } from "react";

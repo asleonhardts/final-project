@@ -26,6 +26,7 @@ const SearchInput = styled.input`
     color: #29496E;
 `;
 
+// gets the search value and updates function from DisplayHobby
 export default function SearchBar({search, onSearch}:{search: string; onSearch: (value: string) => void}) {
     return (
         <SearchDiv>

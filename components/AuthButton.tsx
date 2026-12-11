@@ -8,11 +8,13 @@ import Link from "next/link";
 import styled from "styled-components";
 
 const StyledBar = styled.div`
-    margin: 0 auto;
     box-sizing: border-box;
     width: 80%;
     padding: 12px;
     text-align: right;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
 `;
 
 const AuthLink = styled(Link)`
